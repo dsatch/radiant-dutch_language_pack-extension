@@ -1,24 +1,19 @@
-# -*- encoding: utf-8 -*-
-$:.push File.expand_path("../lib", __FILE__)
-require "radiant-dutch_language_pack-extension"
+require_relative "lib/radiant-dutch_language_pack-extension/version"
 
-Gem::Specification.new do |s|
-  s.name        = "radiant-dutch_language_pack-extension"
-  s.version     = RadiantDutchLanguagePackExtension::VERSION
-  s.platform    = Gem::Platform::RUBY
-  s.authors     = RadiantDutchLanguagePackExtension::AUTHORS
-  s.email       = RadiantDutchLanguagePackExtension::EMAIL
-  s.homepage    = RadiantDutchLanguagePackExtension::URL
-  s.summary     = RadiantDutchLanguagePackExtension::SUMMARY
-  s.description = RadiantDutchLanguagePackExtension::DESCRIPTION
+Gem::Specification.new do |spec|
+  spec.name        = "radiant-dutch_language_pack-extension"
+  spec.version     = RadiantDutchLanguagePackExtension::VERSION
+  spec.authors     = [ "Benny Degezelle", "Dean Satchell" ]
+  spec.homepage    = "https://github.com/dsatch/radiant-dutch_language_pack-extension"
+  spec.summary     = "Dutch language pack for Radiant CMS."
+  spec.description = "Adds Dutch translations to the Radiant CMS admin interface, on Rails 8."
 
-  ignores = if File.exist?('.gitignore')
-    File.read('.gitignore').split("\n").inject([]) {|a,p| a + Dir[p] }
-  else
-    []
+  spec.required_ruby_version = ">= 3.3"
+
+  spec.metadata["homepage_uri"]    = spec.homepage
+  spec.metadata["source_code_uri"] = spec.homepage
+
+  spec.files = Dir.chdir(File.expand_path(__dir__)) do
+    Dir["config/**/*", "lib/**/*", "README.md"]
   end
-  s.files         = Dir['**/*'] - ignores
-  s.test_files    = Dir['test/**/*','spec/**/*','features/**/*'] - ignores
-  # s.executables   = Dir['bin/*'] - ignores
-  s.require_paths = ["lib"]
 end
