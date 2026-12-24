@@ -27,3 +27,11 @@ This is the Radiant 1 extension, ported to Rails 8 as a Rails engine. The old ex
 - nothing needed changing in this pack.
 
 The tests check that, that Radiant offers the language, and that the admin interface is shown in it: `bundle exec rake`.
+
+## Acknowledgements
+
+The original was part of Radiant CMS, by John W. Long, Sean Cribbs and the Radiant team, and moved out of it in 2010 by Jim Gay. Benny Degezelle worked on the translation after that. Rails 8 version by Dean Satchell.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
